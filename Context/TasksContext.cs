@@ -11,14 +11,12 @@ namespace praktika28.Context
         public DbSet<Tasks> Tasks { get; set; }
         public TasksContext()
         {
-            // Создаём подключение
             Database.EnsureCreated();
             Tasks.Load();
         }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            // Подключаемся к mysql со след. настройками из config
             optionsBuilder.UseMySql(Config.connection, Config.version);
         }
     }
